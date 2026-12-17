@@ -1,0 +1,11 @@
+menu "Block Ads - Wi-Fi Configuration"
+
+    config BLOCK_ADS_WIFI_SSID
+        string "Wi-Fi SSID"
+        default ""
+
+    config BLOCK_ADS_WIFI_PASSWORD
+        string "Wi-Fi Password"
+        default ""
+
+endmenu
