@@ -141,3 +141,21 @@ void wifi_manager_init(void)
 
     ESP_ERROR_CHECK(esp_wifi_start());
 }
+
+bool wifi_manager_is_connected(void)
+{
+    return (xEventGroupClearBits(wifi_event_group) & WIFI_CONNECTED_BIT) != 0;
+}
+
+void wifi_manager_wait_for_ip(void)
+{
+    xEventGroupWaitBits(
+        wifi_event_group,
+        WIFI_CONNECTED_BIT,
+        pdFALSE,
+        pdTRUE,
+        portMAX_DELAY
+    );
+}
+
+
