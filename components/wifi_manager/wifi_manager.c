@@ -43,7 +43,7 @@ static void wifi_event_handler(
 
             ESP_LOGW(TAG, "WI-FI desconectado. MOTIVO: %d", event->reason);
 
-            ESP_LOG(TAG, "Reconectando...");
+            ESP_LOGI(TAG, "Reconectando...");
 
             esp_wifi_connect();
         }
@@ -144,7 +144,7 @@ void wifi_manager_init(void)
 
 bool wifi_manager_is_connected(void)
 {
-    return (xEventGroupClearBits(wifi_event_group) & WIFI_CONNECTED_BIT) != 0;
+    return (xEventGroupGetBits(wifi_event_group) & WIFI_CONNECTED_BIT) != 0;
 }
 
 void wifi_manager_wait_for_ip(void)
