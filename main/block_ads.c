@@ -5,6 +5,7 @@
 #include "freertos/task.h"
 
 #include "wifi_manager.h"
+#include "dns_server.h"
 
 static const char *TAG = "BLOCK_ADS";
 
@@ -19,6 +20,8 @@ void app_main(void)
     wifi_manager_wait_for_ip();
 
     ESP_LOGI(TAG, "Rede disponivel");
+
+    dns_server_start();
 
     while (1)
     {

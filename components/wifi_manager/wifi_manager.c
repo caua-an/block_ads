@@ -61,7 +61,7 @@ static void wifi_event_handler(
 
             ESP_LOGI(TAG, "GATEWAY: " IPSTR, IP2STR(&event->ip_info.gw));
 
-            xEventGroupClearBits(
+            xEventGroupSetBits(
                 wifi_event_group,
                 WIFI_CONNECTED_BIT
             );
